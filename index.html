@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Alexandra ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            /* Fondo degradado animado */
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffd1ff, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            user-select: none; /* Para que no pueda seleccionar texto */
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- PANTALLA 1: LA PREGUNTA --- */
+        #pantalla-pregunta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #fff; /* Blanco para que resalte en el fondo animado */
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            max-width: 90%;
+            line-height: 1.2;
+            padding: 0 10px;
+        }
+
+        .meme-container img {
+            width: 280px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 5px solid rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .meme-container img:hover {
+            transform: scale(1.02);
+        }
+
+        .botones-area {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            min-height: 80px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* EL SÍ: Empieza OCULTO */
+        #btnSi {
+            display: none; 
+            background: #28a745;
+            background: linear-gradient(45deg, #28a745, #85e085);
+            color: white;
+            transform: scale(0);
+        }
+
+        /* EL NO: Estilo botón principal */
+        #btnNo {
+            background: #0d6efd;
+            background: linear-gradient(45deg, #0d6efd, #6ea8fe);
+            color: white;
+            font-size: 1.4rem;
+            padding: 20px 50px;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        #btnNo.toxico {
+            background: #dc3545; /* Rojo */
+            animation: vibrar 0.4s linear;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes vibrar {
+            0% { transform: translate(0); }
+            20% { transform: translate(-10px, 10px); }
+            40% { transform: translate(10px, -10px); }
+            60% { transform: translate(-10px, 10px); }
+            80% { transform: translate(10px, -10px); }
+            100% { transform: translate(0); }
+        }
+
+        /* --- PANTALLA 2: LA CELEBRACIÓN --- */
+        #pantalla-celebracion {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .gif-celebracion {
+            width: 300px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 5px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        /* Corazones flotantes de fondo */
+        .bg-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            bottom: -100px;
+            font-size: 2rem;
+            animation: subir 10s linear infinite;
+            opacity: 0.5;
+        }
+        
+        @keyframes subir {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="heartsContainer"></div>
+
+    <div id="pantalla-pregunta">
+        <h1 id="titulo">Alexandra Lizcano<br>¿Quieres ser el amor de mi vida para siempre? 💍</h1>
+
+        <div class="meme-container">
+            <img src="meme.jpg" alt="" id="imagenCentral">
+        </div>
+
+        <div class="botones-area">
+            <button id="btnSi" onclick="aceptarPropuesta()">¡SÍ, OBVIO! 😍</button>
+            <button id="btnNo" onclick="intentarRechazar()">No</button>
+        </div>
+    </div>
+
+    <div id="pantalla-celebracion">
+        <h1 style="font-size: 3.5rem; margin-top: 0; text-shadow: 2px 2px 5px rgba(0,0,0,0.2);">¡SABÍA QUE SÍ! ❤️</h1>
+        
+        <img src="https://media.giphy.com/media/T86i6yDyOYz7J6dPhf/giphy.gif" class="gif-celebracion">
+        
+        <p style="font-size: 1.5rem; color: #fff; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">
+            Te amo infinito.
+        </p>
+        
+        <button onclick="location.reload()" style="background: rgba(255,255,255,0.2); border: 2px solid white; color: white; margin-top: 20px; font-size: 0.9rem;">
+            🔄 Repetir jugada
+        </button>
+    </div>
+
+    <script>
+        // Generar corazones flotantes
+        function crearCorazones() {
+            const container = document.getElementById('heartsContainer');
+            const emojis = ['❤️', '💖', '💕', '💘', '💝'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 5 + 's'; // Entre 5 y 8s
+                heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                
+                container.appendChild(heart);
+                
+                // Limpiar del DOM para que no se llene la memoria
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }, 500); // Crea un corazón cada medio segundo
+        }
+        
+        crearCorazones();
+
+        // Lógica del juego
+        let contador = 0;
+        const btnNo = document.getElementById('btnNo');
+        const btnSi = document.getElementById('btnSi');
+        const titulo = document.getElementById('titulo');
+
+        const frases = [
+            "¿Segura?",
+            "Mira que lloro...",
+            "Alexandra, por favor...",
+            "¡No me hagas esto!",
+            "¿Otra vez No? 💔",
+            "Última oportunidad..."
+        ];
+
+        function intentarRechazar() {
+            btnNo.classList.add('toxico');
+            setTimeout(() => btnNo.classList.remove('toxico'), 500);
+
+            if (contador < frases.length) {
+                btnNo.innerText = frases[contador];
+                contador++;
+            } else {
+                revelarBotonSi();
+            }
+        }
+
+        function revelarBotonSi() {
+            btnNo.style.display = 'none'; // Desaparece el No
+            
+            btnSi.style.display = "inline-block";
+            // Timeout pequeño para permitir que el display:block renderice antes de la transición
+            setTimeout(() => {
+                btnSi.style.transform = "scale(1.3)";
+            }, 50);
+            
+            titulo.innerHTML = "¡Ahora sí!<br>Ya no tienes escapatoria 😂";
+        }
+
+        function aceptarPropuesta() {
+            document.getElementById('pantalla-pregunta').style.display = 'none';
+            const celebracion = document.getElementById('pantalla-celebracion');
+            celebracion.style.display = 'flex';
+            
+            // DISPARAR EL CONFETI 🎉
+            lanzarConfeti();
+        }
+
+        // Función pro para el confeti
+        function lanzarConfeti() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 999 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                
+                // Lanza confeti desde dos puntos random
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
